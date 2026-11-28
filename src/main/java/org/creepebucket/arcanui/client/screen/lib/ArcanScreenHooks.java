@@ -4,8 +4,10 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.gui.screens.DirectJoinServerScreen;
 import net.minecraft.client.gui.screens.GenericMessageScreen;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
+import net.minecraft.client.gui.screens.ManageServerScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -25,16 +27,21 @@ import org.creepebucket.arcanui.Arcanui;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanConfirmLinkScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanConfirmScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanCraftingScreen;
+import org.creepebucket.arcanui.client.screen.implementations.ArcanDeleteServerScreen;
+import org.creepebucket.arcanui.client.screen.implementations.ArcanDirectJoinServerScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanEditWorldScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanGenericLoadingScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanKeyBindsScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanLanguageSelectScreen;
+import org.creepebucket.arcanui.client.screen.implementations.ArcanManageServerScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanMultiplayerScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanOptionsMainScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanPauseScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanSelectWorldScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanTitleScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanWorldLoadingScreen;
+import org.creepebucket.arcanui.mixin.DirectJoinServerScreenAccessor;
+import org.creepebucket.arcanui.mixin.ManageServerScreenAccessor;
 
 @EventBusSubscriber(modid = Arcanui.MODID, value = Dist.CLIENT)
 public final class ArcanScreenHooks {
@@ -77,6 +84,30 @@ public final class ArcanScreenHooks {
                 @Override
                 public Screen replace(Screen screen, Minecraft minecraft) {
                     return new ArcanMultiplayerScreen((JoinMultiplayerScreen) screen);
+                }
+            },
+            new ArcanScreenReplacer() {
+                @Override
+                public boolean matches(Screen screen) {
+                    return screen instanceof DirectJoinServerScreen && !(screen instanceof ArcanDirectJoinServerScreen);
+                }
+
+                @Override
+                public Screen replace(Screen screen, Minecraft minecraft) {
+                    DirectJoinServerScreenAccessor accessor = (DirectJoinServerScreenAccessor) screen;
+                    return new ArcanDirectJoinServerScreen(accessor.getLastScreen(), accessor.getCallback(), accessor.getServerData());
+                }
+            },
+            new ArcanScreenReplacer() {
+                @Override
+                public boolean matches(Screen screen) {
+                    return screen instanceof ManageServerScreen && !(screen instanceof ArcanManageServerScreen);
+                }
+
+                @Override
+                public Screen replace(Screen screen, Minecraft minecraft) {
+                    ManageServerScreenAccessor accessor = (ManageServerScreenAccessor) screen;
+                    return new ArcanManageServerScreen(accessor.getLastScreen(), screen.getTitle(), accessor.getCallback(), accessor.getServerData());
                 }
             },
             new ArcanScreenReplacer() {
@@ -188,6 +219,19 @@ public final class ArcanScreenHooks {
                 public Screen replace(Screen screen, Minecraft minecraft) {
                     ConfirmScreen confirm = (ConfirmScreen) screen;
                     return new ArcanConfirmScreen(confirm.callback, confirm.getTitle(), confirm.message, confirm.yesButtonComponent, confirm.noButtonComponent);
+                }
+            },
+            new ArcanScreenReplacer() {
+                @Override
+                public boolean matches(Screen screen) {
+                    return screen instanceof ConfirmScreen && !(screen instanceof ArcanDeleteServerScreen)
+                            && screen.getTitle().getString().equals(Component.translatable("selectServer.deleteQuestion").getString());
+                }
+
+                @Override
+                public Screen replace(Screen screen, Minecraft minecraft) {
+                    ConfirmScreen confirm = (ConfirmScreen) screen;
+                    return new ArcanDeleteServerScreen(confirm.callback, confirm.getTitle(), confirm.message, confirm.yesButtonComponent, confirm.noButtonComponent);
                 }
             },
             new ArcanScreenReplacer() {

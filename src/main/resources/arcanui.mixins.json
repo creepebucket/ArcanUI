@@ -7,8 +7,11 @@
   ],
   "client": [
     "AbstractContainerScreenMixin",
+    "ConnectScreenMixin",
     "CraftingScreenMixin",
     "CreateWorldScreenMixin",
+    "DirectJoinServerScreenAccessor",
+    "ManageServerScreenAccessor",
     "OptionsSubScreenMixin",
     "ScreenMixin",
     "TitleScreenMixin"

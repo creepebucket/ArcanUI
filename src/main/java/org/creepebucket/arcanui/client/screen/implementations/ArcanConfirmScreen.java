@@ -30,7 +30,8 @@ public class ArcanConfirmScreen extends ConfirmScreen implements ArcanScreen {
     @Override
     public void buildUi(ArcanUiRuntime ui) {
         var menu = ui.addWidget(new Widget.BlankWidget(CENTER, fromTopLeft(320, 120)).centerAlign().centerAlignY());
-        menu.addChild(new RectangleWidget(ZERO, FULL).mainColor(0x7f000000).addAnimation(new Animation.FadeIn.FromBottom(0.3), 0));
+        var bg = menu.addChild(new RectangleWidget(fromCenterTop(0, 0), FULL).centerAlign().mainColor(0x7f000000).addAnimation(new Animation.FadeIn.FromBottom(0.3), 0));
+        bg.dw.current = -bg.w();
 
         // 标题与分隔线
         menu.addChild(new TextWidget(fromTopLeft(160, 12), getTitle()).noShadow().centerAlign().addAnimation(new Animation.FadeIn.FromTop(0.3), 0));

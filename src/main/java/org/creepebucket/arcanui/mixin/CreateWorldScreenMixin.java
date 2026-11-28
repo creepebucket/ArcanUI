@@ -91,8 +91,8 @@ public abstract class CreateWorldScreenMixin implements ArcanScreen {
         // 世界名称
         menu.addChild(new TextWidget(fromTopLeft(14, 31), Component.translatable("selectWorld.enterName")).noShadow().mainColor(0xff808080).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0.05));
         var nameEdit = new InputBoxWidget(fromTopLeft(14, 42), fromTopLeft(132, 18), state.getName(), 64);
-        nameEdit.box.setResponder(state::setName);
         menu.addChild(nameEdit.mainColor(0x3fffffff).bgColor(0x3f000000).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0.1));
+        nameEdit.box.setResponder(state::setName);
 
         // 游戏模式
         menu.addChild(new TextWidget(fromTopLeft(14, 61), Component.translatable("selectWorld.gameMode")).noShadow().mainColor(0xff808080).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0.1));
@@ -145,8 +145,8 @@ public abstract class CreateWorldScreenMixin implements ArcanScreen {
         // 种子
         menu.addChild(new TextWidget(fromTopLeft(154, 61), Component.translatable("selectWorld.enterSeed")).noShadow().mainColor(0xff808080).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0.1));
         var seedEdit = new InputBoxWidget(fromTopLeft(154, 72), fromTopLeft(132, 18), state.getSeed(), 64);
-        seedEdit.box.setResponder(state::setSeed);
         menu.addChild(seedEdit.mainColor(0x3fffffff).bgColor(0x3f000000).addAnimation(new Animation.FadeIn.FromRight(0.3), 0.15));
+        seedEdit.box.setResponder(state::setSeed);
 
         // 生成结构
         menu.addChild(new TextWidget(fromTopLeft(154, 91), Component.translatable("selectWorld.mapFeatures")).noShadow().mainColor(0xff808080).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0.15));

@@ -19,6 +19,7 @@ import net.minecraft.client.gui.screens.packs.PackSelectionScreen;
 import net.minecraft.client.gui.screens.telemetry.TelemetryInfoScreen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.neoforged.fml.common.Mod;
 import org.creepebucket.arcanui.ModColors;
 import org.creepebucket.arcanui.client.screen.lib.ArcanScreen;
 import org.creepebucket.arcanui.client.screen.lib.ArcanUiRuntime;
@@ -63,7 +64,7 @@ public class ArcanOptionsMainScreen extends OptionsScreen implements ArcanScreen
 
         // 标题与分隔线
         div.addChild(new TextWidget(fromTopLeft(0, -28), getTitle()).scaled(2).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0));
-        div.addChild(new RectangleWidget(fromTopLeft(0, -10), fromTopLeft(290, 2)).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0));
+        div.addChild(new RectangleWidget(fromTopLeft(0, -10), fromTopLeft(290, 2)).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0).mainColor(ModColors.MAIN_COLOR_M.withAlpha(0xbf)));
 
         // 选项入口
         // FOV 滑条
