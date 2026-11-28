@@ -1,5 +1,6 @@
 package org.creepebucket.arcanui.client.screen.lib;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import org.creepebucket.creepebucketlib.lib.api.Animation;
 import org.creepebucket.creepebucketlib.lib.api.Widget;
@@ -55,7 +56,7 @@ public interface ArcanScreen extends WidgetManager {
 
         @Override
         public void onExpire(Widget widget) {
-            things.run();
+            Minecraft.getInstance().schedule(things);
         }
     }
 

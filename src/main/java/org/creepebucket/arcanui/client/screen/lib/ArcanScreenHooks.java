@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.GenericMessageScreen;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.ManageServerScreen;
 import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.screens.ProgressScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
@@ -261,6 +262,11 @@ public final class ArcanScreenHooks {
         Minecraft minecraft = Minecraft.getInstance();
 
         Screen screen = event.getNewScreen();
+        // 加入服务器时原版会用 setScreenAndShow 强制渲染一帧进度屏，造成黑帧
+        if (screen instanceof ProgressScreen && event.getCurrentScreen() instanceof ArcanScreen) {
+            event.setCanceled(true);
+            return;
+        }
         for (ArcanScreenReplacer replacer : REPLACERS) {
             if (replacer.matches(screen)) {
                 event.setNewScreen(replacer.replace(screen, minecraft));
