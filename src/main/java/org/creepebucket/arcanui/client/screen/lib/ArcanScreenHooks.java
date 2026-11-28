@@ -10,6 +10,7 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.LanguageSelectScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.gui.screens.options.controls.KeyBindsScreen;
@@ -28,6 +29,7 @@ import org.creepebucket.arcanui.client.screen.implementations.ArcanEditWorldScre
 import org.creepebucket.arcanui.client.screen.implementations.ArcanGenericLoadingScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanKeyBindsScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanLanguageSelectScreen;
+import org.creepebucket.arcanui.client.screen.implementations.ArcanMultiplayerScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanOptionsMainScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanPauseScreen;
 import org.creepebucket.arcanui.client.screen.implementations.ArcanSelectWorldScreen;
@@ -64,6 +66,17 @@ public final class ArcanScreenHooks {
                 @Override
                 public Screen replace(Screen screen, Minecraft minecraft) {
                     return new ArcanSelectWorldScreen((SelectWorldScreen) screen);
+                }
+            },
+            new ArcanScreenReplacer() {
+                @Override
+                public boolean matches(Screen screen) {
+                    return screen instanceof JoinMultiplayerScreen && !(screen instanceof ArcanMultiplayerScreen);
+                }
+
+                @Override
+                public Screen replace(Screen screen, Minecraft minecraft) {
+                    return new ArcanMultiplayerScreen((JoinMultiplayerScreen) screen);
                 }
             },
             new ArcanScreenReplacer() {

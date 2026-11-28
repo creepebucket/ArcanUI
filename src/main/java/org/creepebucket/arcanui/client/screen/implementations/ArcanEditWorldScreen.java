@@ -56,34 +56,33 @@ public class ArcanEditWorldScreen extends Screen implements ArcanScreen {
     @Override
     public void buildUi(ArcanUiRuntime ui) {
         var menu = ui.addWidget(new Widget.BlankWidget(CENTER, fromTopLeft(220, 206)).centerAlign().centerAlignY());
-        menu.addChild(new RectangleWidget(ZERO, FULL).mainColor(0x7f000000).addAnimation(new Animation.FadeIn.FromBottom(0.3), 0));
 
         // 标题与分隔线
-        menu.addChild(new TextWidget(fromTopLeft(110, 12), getTitle()).noShadow().centerAlign().addAnimation(new Animation.FadeIn.FromTop(0.3), 0));
-        menu.addChild(new RectangleWidget(fromTopLeft(20, 28), fromTopLeft(180, 1)).mainColor(ModColors.MAIN_COLOR_M.withAlpha(0x7f)).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0.05));
+        menu.addChild(new TextWidget(fromTopLeft(110, 25), getTitle()).scaled(2).bottomAlignY().centerAlign().addAnimation(new Animation.FadeIn.FromTop(0.3), 0));
+        menu.addChild(new RectangleWidget(fromTopLeft(20, 32), fromTopLeft(180, 1)).mainColor(ModColors.MAIN_COLOR_M.withAlpha(0xbf)).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0.05));
 
         // 世界名称
-        menu.addChild(new TextWidget(fromTopLeft(20, 36), Component.translatable("selectWorld.enterName")).noShadow().mainColor(0xff808080).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0.1));
+        menu.addChild(new TextWidget(fromTopLeft(20, 36), Component.translatable("selectWorld.enterName")).mainColor(-1).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0.1));
         nameEdit = new InputBoxWidget(fromTopLeft(20, 46), fromTopLeft(180, 18), this.worldName, 64);
-        menu.addChild(nameEdit.mainColor(0x3fffffff).bgColor(0x3f000000).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0.1));
+        menu.addChild(nameEdit.mainColor(0).bgColor(0x7f000000).addAnimation(new Animation.FadeIn.FromLeft(0.3), 0.1));
 
         // 保存 / 取消
-        saveButton = (TextButtonWidget) menu.addChild(new TextButtonWidget(fromTopLeft(20, 68), fromTopLeft(86, 18), Component.translatable("selectWorld.edit.save"), playQuitAnimationAndDo(() -> this.onRename(this.nameEdit.box.getValue()))).mainColor(ModColors.MAIN_COLOR_M.withAlpha(0x7f)).bgColor(0x3f000000).textColor(ModColors.TEXT_COLOR_M).addAnimation(new Animation.FadeIn.FromBottom(0.3), 0.15));
-        menu.addChild(new TextButtonWidget(fromTopLeft(114, 68), fromTopLeft(86, 18), CommonComponents.GUI_CANCEL, playQuitAnimationAndDo(this::onClose)).mainColor(0x3fffffff).bgColor(0x3f000000).addAnimation(new Animation.FadeIn.FromBottom(0.3), 0.15));
+        saveButton = (TextButtonWidget) menu.addChild(new TextButtonWidget(fromTopLeft(20, 68), fromTopLeft(86, 18), Component.translatable("selectWorld.edit.save"), playQuitAnimationAndDo(() -> this.onRename(this.nameEdit.box.getValue()))).mainColor(ModColors.MAIN_COLOR_M.withAlpha(0xbf)).bgColor(0x7f000000).textColor(ModColors.TEXT_COLOR_M).addAnimation(new Animation.FadeIn.FromBottom(0.3), 0.15));
+        menu.addChild(new TextButtonWidget(fromTopLeft(114, 68), fromTopLeft(86, 18), CommonComponents.GUI_CANCEL, playQuitAnimationAndDo(this::onClose)).mainColor(0x7fffffff).bgColor(0x7f000000).addAnimation(new Animation.FadeIn.FromBottom(0.3), 0.15));
 
         // 图标、文件夹、备份与优化
         resetIconButton = (TextButtonWidget) menu.addChild(new TextButtonWidget(fromTopLeft(20, 90), fromTopLeft(180, 18), Component.translatable("selectWorld.edit.resetIcon"), () -> {
             this.levelAccess.getIconFile().ifPresent(path -> FileUtils.deleteQuietly(path.toFile()));
             this.resetIconButton.addAnimation(new Animation.FadeOut.ToRight(0.3).noDeletion(), 0);
-        }).mainColor(ModColors.MAIN_COLOR_T.withAlpha(0x7f)).bgColor(0x3f000000).textColor(ModColors.TEXT_COLOR_T).addAnimation(new Animation.FadeIn.FromRight(0.3), 0.1));
+        }).mainColor(ModColors.MAIN_COLOR_T.withAlpha(0xbf)).bgColor(0x7f000000).textColor(ModColors.TEXT_COLOR_T).addAnimation(new Animation.FadeIn.FromRight(0.3), 0.1));
 
         if (this.levelAccess.getIconFile().filter(Files::isRegularFile).isEmpty()) this.resetIconButton.disable();
 
         menu.addChild(new TextButtonWidget(fromTopLeft(20, 112), fromTopLeft(180, 18), Component.translatable("selectWorld.edit.openFolder"), () -> Util.getPlatform().openPath(this.levelAccess.getLevelPath(LevelResource.ROOT)))
-                .mainColor(0x3fffffff).bgColor(0x3f000000).addAnimation(new Animation.FadeIn.FromRight(0.3), 0.15));
+                .mainColor(0x7fffffff).bgColor(0x7f000000).addAnimation(new Animation.FadeIn.FromRight(0.3), 0.15));
         menu.addChild(new TextButtonWidget(fromTopLeft(20, 134), fromTopLeft(180, 18), Component.translatable("selectWorld.edit.backup"), () ->
                 EditWorldScreen.makeBackupAndShowToast(this.levelAccess).thenAcceptAsync(success -> this.callback.accept(!success), this.minecraft))
-                .mainColor(0x3fffffff).bgColor(0x3f000000).addAnimation(new Animation.FadeIn.FromRight(0.3), 0.2));
+                .mainColor(0x7fffffff).bgColor(0x7f000000).addAnimation(new Animation.FadeIn.FromRight(0.3), 0.2));
         menu.addChild(new TextButtonWidget(fromTopLeft(20, 156), fromTopLeft(180, 18), Component.translatable("selectWorld.edit.backupFolder"), () -> {
             Path path = this.minecraft.getLevelSource().getBackupPath();
             try {
@@ -92,14 +91,14 @@ public class ArcanEditWorldScreen extends Screen implements ArcanScreen {
                 throw new RuntimeException(e);
             }
             Util.getPlatform().openPath(path);
-        }).mainColor(0x3fffffff).bgColor(0x3f000000).addAnimation(new Animation.FadeIn.FromRight(0.3), 0.3));
+        }).mainColor(0x7fffffff).bgColor(0x7f000000).addAnimation(new Animation.FadeIn.FromRight(0.3), 0.3));
 
         menu.addChild(new TextButtonWidget(fromTopLeft(20, 178), fromTopLeft(180, 18), Component.translatable("selectWorld.edit.optimize"), () ->
                 this.minecraft.setScreen(new BackupConfirmScreen(() -> this.minecraft.setScreen(this),
                         (backup, eraseCache) -> EditWorldScreen.conditionallyMakeBackupAndShowToast(backup, this.levelAccess)
                                 .thenAcceptAsync(ignored -> this.minecraft.setScreen(OptimizeWorldScreen.create(this.minecraft, this.callback, this.minecraft.getFixerUpper(), this.levelAccess, eraseCache)), this.minecraft),
                         Component.translatable("optimizeWorld.confirm.title"), Component.translatable("optimizeWorld.confirm.description"), Component.translatable("optimizeWorld.confirm.proceed"), true)))
-                .mainColor(ModColors.MAIN_COLOR_T.withAlpha(0x7f)).bgColor(0x3f000000).textColor(ModColors.TEXT_COLOR_T).addAnimation(new Animation.FadeIn.FromRight(0.3), 0.35));
+                .mainColor(ModColors.MAIN_COLOR_T.withAlpha(0xbf)).bgColor(0x7f000000).textColor(ModColors.TEXT_COLOR_T).addAnimation(new Animation.FadeIn.FromRight(0.3), 0.35));
 
         this.nameEdit.box.setResponder(newName -> {
             if (StringUtil.isBlank(newName)) this.saveButton.disable();
